@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Poppins:wght@400;600&display=swap');
+
+    body {
+      text-align: center;
+      font-family: Poppins, sans-serif;
+      background-image: linear-gradient(to right, rgb(61, 0, 121), rgb(53, 4, 93));
+    }
+
+    h1 {
+      font-size: 40px;
+      color: aliceblue;
+    }
+
+    #Enter {
+      font-size: 20px;
+      color: aliceblue;
+    }
+
+    #task1 {
+      height: 19px;
+      border-radius: 5px;
+    }
+
+    button {
+      font-family: poppins;
+      background-color: rgb(245, 214, 255);
+      border: 0.1px solid purple;
+      border-radius: 20px;
+      color: rgb(92, 0, 178);
+      width: 80px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .box {
+      font-size: 25px;
+      color: aliceblue;
+      border-radius: 30px;
+      width: 500px;
+      height: 40px;
+      background-color: rgb(182, 91, 248);
+      display: inline-block;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+
+    #container {
+      margin-top: 20px;
+    }
+
+    .clone-me {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Task Manager</h1>
+  <div id="main">
+    <form id="userForm">
+      <label id="Enter" for="task1">Enter Your Task:</label>
+      <input type="text" id="task1" />
+      <button type="submit" id="submit">ADD +</button>
+    </form>
+
+    <div id="container"></div>
+  </div>
+
+  <template id="task-template">
+    <div class="clone-me" id="clone-me">
+      <input type="checkbox" id="checkbox" onclick="myFunction()"/>
+      <div class="box" id="maintext"></div>
+      <button onclick="Delete()" id="del">delete</button>
+    </div>
+  </template>
+
+  <script>
+    
+    let form = document.getElementById("userForm");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      let task1 = document.getElementById("task1").value.trim();
+      if (!task1) return;
+
+      const template = document.getElementById("task-template");
+      const clone = template.content.cloneNode(true);
+      clone.querySelector(".box").innerText = task1;
+
+      document.getElementById("container").appendChild(clone);
+      document.getElementById("task1").value = "";
+    });
+    function myFunction() {
+  
+  var checkBox = document.getElementById("checkbox");
+  
+  var text = document.querySelector(".box");
+
+  
+  if (checkBox.checked == true){
+    text.style.textDecoration = "line-through";
+  } else {
+    text.style.textDecoration = "none";
+  }
+  
+}
+function Delete() {
+  var x = document.getElementById("maintext");
+  var chk = document.getElementById('checkbox');
+  var del = document.getElementById('del');
+  if (x.style.display === "none" , chk.style.visibility === "hidden" , del.style.visibility === "hidden") {
+    chk.style.visibility = "hidden";
+    del.style.visibility = "hidden";
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+    chk.style.visibility = "hidden";
+    del.style.visibility = "hidden";
+  }
+}
+
+
+  </script>
+</body>
+</html>
